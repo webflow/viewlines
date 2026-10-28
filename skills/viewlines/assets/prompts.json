@@ -1,0 +1,24 @@
+{
+	"library": "viewlines",
+	"about": "Prompts for a person to hand to a coding agent. The docs site and the README show them by id, word for word. Text in [brackets] is for the person to replace. `proven` is the date the prompt last passed a run by a fresh agent that had only the published package; a prompt without one isn't shown.",
+	"prompts": [
+		{
+			"id": "add",
+			"title": "Load the images in the order they are seen",
+			"text": "Load this site's images with viewlines: what is on screen loads first, the rest waits its turn, and no picture is shown half-drawn. If viewlines isn't installed, install it. Then read node_modules/viewlines/skills/viewlines/SKILL.md and follow it. Before you call it done, verify it in a browser against the guide's checklist and tell me what you checked.",
+			"proven": null
+		},
+		{
+			"id": "transitions",
+			"title": "Images through page transitions",
+			"text": "On this site's page transitions, make the next page's pictures arrive first and the old page's downloads stop, with viewlines. If viewlines isn't installed, install it. Then read node_modules/viewlines/skills/viewlines/SKILL.md and follow it. Before you call it done, verify it in a browser against the guide's checklist, on a slowed link, and tell me what you checked.",
+			"proven": null
+		},
+		{
+			"id": "textures",
+			"title": "Textures without a second download",
+			"text": "Make [the WebGL effect] take its textures from the pictures the page already loads, with viewlines, so no image is downloaded twice and none is refused as cross-origin. If viewlines isn't installed, install it. Then read node_modules/viewlines/skills/viewlines/SKILL.md and follow it. Before you call it done, verify it in a browser against the guide's checklist and tell me what you checked.",
+			"proven": null
+		}
+	]
+}
