@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<title>Nearest the screen first</title>
+		<link rel="stylesheet" href="./common.css" />
+		<style>
+			.column img {
+				display: block;
+				width: 300px;
+				height: 200px;
+				margin: 0 0 20px;
+				background: #ddd;
+			}
+		</style>
+	</head>
+	<body>
+		<div class="column"></div>
+		<script type="module">
+			// A column of 30 images opened 3000 px down, as Back opens a page, with one background
+			// request at a time, so the order requests start in is the order the scheduler chose.
+			import { createImageScheduler } from '/dist/index.js';
+			import { bind } from '/dist/dom.js';
+
+			const column = document.querySelector('.column');
+			for (let i = 0; i < 30; i++) {
+				const img = document.createElement('img');
+				img.width = 300;
+				img.height = 200;
+				img.alt = '';
+				img.setAttribute('data-img-src', `/img/300x200/${i + 1}.png`);
+				column.append(img);
+			}
+			scrollTo(0, 3000);
+
+			const all = [...column.querySelectorAll('img')];
+			// How far each one is from the screen as the page opens.
+			const distance = (img) => {
+				const r = img.getBoundingClientRect();
+				return r.bottom < 0 ? -r.bottom : r.top > innerHeight ? r.top - innerHeight : 0;
+			};
+			const opened = all.map((img) => ({
+				url: img.getAttribute('data-img-src'),
+				distance: Math.round(distance(img))
+			}));
+			const images = createImageScheduler({ background: 1 });
+			bind(images, column);
+			window.__result = images.idle('idle').then(() => ({
+				opened,
+				states: all.map((img) => img.getAttribute('data-img'))
+			}));
+		</script>
+	</body>
+</html>

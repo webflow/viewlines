@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<title>Images the page doesn't render</title>
+		<link rel="stylesheet" href="./common.css" />
+		<style>
+			.column {
+				display: none;
+			}
+			.below {
+				margin-top: 3000px;
+			}
+		</style>
+	</head>
+	<body>
+		<img id="shown" width="300" height="200" alt="" />
+		<!-- A breakpoint's hidden column, and a closed dialog: neither is rendered. -->
+		<div class="column"><img id="hidden" width="300" height="200" alt="" /></div>
+		<dialog><img id="inside" width="300" height="200" alt="" /></dialog>
+		<img id="below" class="below" width="300" height="200" alt="" />
+		<script type="module">
+			import { createImageScheduler } from '/dist/index.js';
+
+			const $ = (id) => document.getElementById(id);
+			const asked = () =>
+				performance
+					.getEntriesByType('resource')
+					.filter((e) => e.initiatorType === 'img')
+					.map((e) => new URL(e.name).pathname);
+			const images = createImageScheduler();
+			images.add($('shown'), '/img/300x200/11.png');
+			images.add($('hidden'), '/img/300x200/12.png');
+			images.add($('inside'), '/img/300x200/13.png');
+			images.add($('below'), '/img/300x200/14.png');
+
+			window.__result = (async () => {
+				// Everything it will ask for while the dialog is closed: the one on screen, then the one below.
+				await images.idle('soon');
+				const closed = asked();
+				const dialog = document.querySelector('dialog');
+				dialog.showModal();
+				images.showing(dialog);
+				// Its picture is in and shown before this resolves, though it was unrendered a
+				// moment ago.
+				await images.idle(dialog, 'high');
+				return {
+					closed,
+					open: asked(),
+					inside: $('inside').getAttribute('data-img'),
+					hidden: $('hidden').getAttribute('data-img')
+				};
+			})();
+		</script>
+	</body>
+</html>

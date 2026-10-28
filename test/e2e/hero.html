@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<title>A server-rendered hero</title>
+		<link rel="stylesheet" href="./common.css" />
+		<style>
+			#hero {
+				display: block;
+				width: 100%;
+				height: auto;
+			}
+			.grid img {
+				width: 300px;
+				height: 200px;
+			}
+		</style>
+	</head>
+	<body>
+		<img
+			id="hero"
+			src="/img/1280x640/99.png"
+			fetchpriority="high"
+			width="1280"
+			height="640"
+			alt=""
+		/>
+		<div class="grid"></div>
+		<script type="module">
+			import { createImageScheduler } from '/dist/index.js';
+			import { bind } from '/dist/dom.js';
+
+			let lcp = null;
+			new PerformanceObserver((list) => {
+				const last = list.getEntries().at(-1);
+				lcp = last.element ? last.element.id || last.element.getAttribute('data-img-src') : null;
+			}).observe({ type: 'largest-contentful-paint', buffered: true });
+			const grid = document.querySelector('.grid');
+			for (let i = 0; i < 12; i++) {
+				const img = document.createElement('img');
+				img.setAttribute('data-img-src', `/img/320x213/${200 + i}.png`);
+				img.alt = '';
+				grid.append(img);
+			}
+			const images = createImageScheduler();
+			bind(images);
+			window.__result = Promise.all([images.idle('idle'), document.getElementById('hero').decode()])
+				.then(() => new Promise((resolve) => setTimeout(resolve, 300)))
+				.then(() => ({ heroState: document.getElementById('hero').getAttribute('data-img'), lcp }));
+		</script>
+	</body>
+</html>

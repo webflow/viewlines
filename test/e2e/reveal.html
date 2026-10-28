@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<title>Order and reveal</title>
+		<link rel="stylesheet" href="./common.css" />
+		<style>
+			header {
+				height: 400px;
+				background: #eee;
+			}
+			.grid {
+				display: grid;
+				grid-template-columns: repeat(4, 300px);
+				gap: 10px;
+				padding: 10px;
+			}
+			.grid img {
+				display: block;
+				width: 300px;
+				height: 200px;
+				background: #ddd;
+			}
+		</style>
+	</head>
+	<body>
+		<header></header>
+		<div class="grid"></div>
+		<script type="module">
+			// ?mode=plain: every src at once, as a page without a loader. ?scrolled=<px>: opened partway
+			// down, as Back or a restored scroll position opens a page.
+			import { createImageScheduler } from '/dist/index.js';
+			import { bind } from '/dist/dom.js';
+
+			const params = new URLSearchParams(location.search);
+			const plain = params.get('mode') === 'plain';
+			const grid = document.querySelector('.grid');
+			for (let i = 0; i < 24; i++) {
+				const img = document.createElement('img');
+				img.width = 300;
+				img.height = 200;
+				img.alt = '';
+				const url = `/img/320x213/${i + 1}.png`;
+				if (plain) img.src = url;
+				else img.setAttribute('data-img-src', url);
+				grid.append(img);
+			}
+			if (params.has('scrolled')) scrollTo(0, Number(params.get('scrolled')));
+
+			// Every frame: an image that can be seen must be whole.
+			const all = [...grid.querySelectorAll('img')];
+			const half = new Set();
+			let finished = false;
+			const sample = () => {
+				for (const img of all) {
+					const seen = Number(getComputedStyle(img).opacity) > 0.01;
+					const whole = img.complete && img.naturalWidth > 0;
+					if (seen && !whole && img.getAttribute('src')) half.add(img.getAttribute('src'));
+				}
+				if (!finished) requestAnimationFrame(sample);
+			};
+			requestAnimationFrame(sample);
+
+			let images = null;
+			if (!plain) {
+				images = createImageScheduler();
+				bind(images, grid);
+			}
+			const settled = plain
+				? Promise.all(all.map((img) => img.decode().catch(() => {})))
+				: images.idle('idle');
+			window.__result = settled
+				.then(() => new Promise((resolve) => setTimeout(resolve, 400)))
+				.then(() => {
+					finished = true;
+					const url = (img) => img.getAttribute('src') || img.getAttribute('data-img-src');
+					return {
+						halfDrawn: [...half],
+						onScreen: all
+							.filter((img) => {
+								const r = img.getBoundingClientRect();
+								return r.bottom > 0 && r.top < innerHeight;
+							})
+							.map(url),
+						all: all.map(url),
+						states: all.map((img) => img.getAttribute('data-img')),
+						transition: getComputedStyle(all[0]).transitionDuration
+					};
+				});
+		</script>
+	</body>
+</html>

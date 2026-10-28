@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<title>srcset</title>
+		<link rel="stylesheet" href="./common.css" />
+		<style>
+			.box {
+				width: 300px;
+			}
+			.box img {
+				display: block;
+				width: 100%;
+				height: auto;
+			}
+		</style>
+	</head>
+	<body>
+		<div class="box"><img id="plain" alt="" /></div>
+		<div class="box"><img id="swap" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="" /></div>
+		<div class="box"><img id="inplace" alt="" /></div>
+		<script type="module">
+			// The same srcset and sizes three ways: plain, swapped and in place. The browser must pick
+			// the same candidate for each.
+			import { createImageScheduler } from '/dist/index.js';
+
+			const srcset = [300, 600, 900, 1200]
+				.map((w) => `/img/${w}x${(w * 2) / 3}/${w}.png ${w}w`)
+				.join(', ');
+			const plain = document.getElementById('plain');
+			plain.sizes = '300px';
+			plain.srcset = srcset;
+			const images = createImageScheduler();
+			const swap = images.add(document.getElementById('swap'), { srcset, sizes: '300px' });
+			const inplace = images.add(document.getElementById('inplace'), { srcset, sizes: '300px' });
+			window.__result = Promise.all([plain.decode(), swap.ready, inplace.ready]).then(() => ({
+				plain: plain.currentSrc,
+				swap: document.getElementById('swap').currentSrc,
+				inplace: document.getElementById('inplace').currentSrc
+			}));
+		</script>
+	</body>
+</html>

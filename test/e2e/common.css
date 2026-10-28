@@ -1,0 +1,18 @@
+/* The states, as the README's quick start has them. */
+:where(img[data-img='pending'], img[data-img='loading'], img[data-img='error']) {
+	opacity: 0;
+}
+:where(img[data-img='ready']) {
+	transition: opacity 0.2s ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+	:where(img[data-img='ready']) {
+		transition: none;
+	}
+}
+body {
+	margin: 0;
+	font:
+		14px system-ui,
+		sans-serif;
+}

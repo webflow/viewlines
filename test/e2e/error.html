@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<title>An image that fails</title>
+		<link rel="stylesheet" href="./common.css" />
+	</head>
+	<body>
+		<img id="broken" width="300" height="200" alt="" />
+		<script type="module">
+			import { createImageScheduler } from '/dist/index.js';
+
+			const broken = document.getElementById('broken');
+			const images = createImageScheduler();
+			window.__result = images.add(broken, '/missing/gone.png').ready.then(
+				() => ({ outcome: 'ready' }),
+				(error) => ({
+					outcome: error.message,
+					state: broken.getAttribute('data-img'),
+					opacity: getComputedStyle(broken).opacity
+				})
+			);
+		</script>
+	</body>
+</html>

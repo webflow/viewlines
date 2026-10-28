@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<title>Textures</title>
+		<link rel="stylesheet" href="./common.css" />
+	</head>
+	<body>
+		<script type="module">
+			// ?images=<origin>: another origin, which answers with Access-Control-Allow-Origin. One of its
+			// images is shown and made a texture through one scheduler with a CORS rule for it; another is
+			// loaded with no CORS, and WebGL must refuse it.
+			import { createImageScheduler } from '/dist/index.js';
+			import { bitmapOf, loadBitmap } from '/dist/gl.js';
+
+			const host = new URLSearchParams(location.search).get('images');
+			const gl = document.createElement('canvas').getContext('webgl');
+			const upload = (bitmap) => {
+				gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+				try {
+					gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, bitmap);
+					return 'uploaded';
+				} catch (error) {
+					return error.name;
+				} finally {
+					bitmap.close();
+				}
+			};
+			const withCors = createImageScheduler({
+				crossOrigin: (url) => (url.startsWith(host) ? 'anonymous' : null)
+			});
+			const img = document.createElement('img');
+			img.width = 320;
+			img.height = 213;
+			document.body.append(img);
+			const shared = `${host}/img/320x213/501.png`;
+			const shown = withCors.add(img, shared, { priority: 'high' });
+			const texture = loadBitmap(withCors, shared, { width: 256 });
+			const plain = createImageScheduler();
+			const refused = plain
+				.load(`${host}/img/320x213/502.png`)
+				.items[0].then(({ img }) => bitmapOf(img))
+				.then(upload);
+			window.__result = gl
+				? Promise.all([shown.ready, texture.ready.then(upload), refused]).then(
+						([, cors, noCors]) => ({
+							gl: true,
+							cors,
+							noCors,
+							mode: img.getAttribute('crossorigin')
+						})
+					)
+				: Promise.resolve({ gl: false });
+		</script>
+	</body>
+</html>

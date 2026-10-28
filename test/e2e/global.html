@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<title>The script-tag build</title>
+		<link rel="stylesheet" href="./common.css" />
+	</head>
+	<body>
+		<img data-img-src="/img/320x213/301.png" width="320" height="213" alt="" />
+		<img data-img-src="/img/320x213/302.png" width="320" height="213" alt="" />
+		<script src="/dist/viewlines.global.js"></script>
+		<script>
+			const images = Viewlines.createImageScheduler();
+			Viewlines.bind(images);
+			window.__result = images
+				.idle('idle')
+				.then(() => [...document.images].map((img) => img.getAttribute('data-img')));
+		</script>
+	</body>
+</html>

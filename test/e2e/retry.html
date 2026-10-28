@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<title>Tried again</title>
+		<link rel="stylesheet" href="./common.css" />
+	</head>
+	<body>
+		<img id="flaky" width="300" height="200" alt="" />
+		<script type="module">
+			// The server answers this image's first request with a 503, and the second with it.
+			import { createImageScheduler } from '/dist/index.js';
+
+			const img = document.getElementById('flaky');
+			const images = createImageScheduler();
+			const started = performance.now();
+			window.__result = images.add(img, '/flaky/300x200/42.png').ready.then(
+				() => ({
+					outcome: 'ready',
+					state: img.getAttribute('data-img'),
+					after: Math.round(performance.now() - started)
+				}),
+				(error) => ({ outcome: error.message, state: img.getAttribute('data-img') })
+			);
+		</script>
+	</body>
+</html>
