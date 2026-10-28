@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Fieldwork — a photography studio</title>
+		<link rel="stylesheet" href="/src/style.css" />
+	</head>
+	<body>
+		<header class="nav">
+			<a href="/" class="brand">Fieldwork</a>
+			<nav><a href="/">Work</a> <a href="/journal.html">Journal</a></nav>
+		</header>
+		<main data-page="work">
+			<section class="hero">
+				<img
+					class="hero__image"
+					src="/images/hero.png"
+					width="1600"
+					height="900"
+					alt="A field at first light"
+				/>
+				<canvas class="hero__ripple" aria-hidden="true"></canvas>
+				<h1>Fieldwork</h1>
+			</section>
+			<section class="gallery" id="gallery">
+				<h2>Selected work</h2>
+				<div class="grid"></div>
+			</section>
+			<dialog class="project">
+				<h2>Project</h2>
+				<div class="project__images"></div>
+				<button type="button" class="project__close">Close</button>
+			</dialog>
+		</main>
+		<script type="module" src="/src/main.js"></script>
+	</body>
+</html>

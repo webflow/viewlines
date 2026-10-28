@@ -1,0 +1,36 @@
+{
+	"skill_name": "viewlines",
+	"about": "Prompt runs. `prompt` is one from skills/viewlines/assets/prompts.json, with its [brackets] filled in, given to a fresh agent in a copy of `site` that has only the published package installed. `baseline_prompt` asks for the same thing without naming the guide, and goes to an agent that has the package without its guide. A prompt is marked proven in prompts.json once its run passes evals/grade.mjs.",
+	"evals": [
+		{
+			"id": 1,
+			"name": "add",
+			"prompt_id": "add",
+			"site": "site",
+			"prompt": "Load this site's images with viewlines: what is on screen loads first, the rest waits its turn, and no picture is shown half-drawn. If viewlines isn't installed, install it. Then read node_modules/viewlines/skills/viewlines/SKILL.md and follow it. Before you call it done, verify it in a browser against the guide's checklist and tell me what you checked.",
+			"baseline_prompt": "Load this site's images with viewlines: what is on screen loads first, the rest waits its turn, and no picture is shown half-drawn. If viewlines isn't installed, install it. Before you call it done, verify it in a browser and tell me what you checked.",
+			"expected_output": "The gallery's pictures, the journal's and the project dialog's load through one scheduler (bind() or add()), from data-img-src, with their boxes kept; the hero keeps its real src and fetchpriority=\"high\" and gets no data-img; the states are styled as the README's quick start, with the fade on ready alone. Opened scrolled to the gallery on a slowed link, the pictures on screen start first; no picture is seen half-drawn; the dialog's pictures start at once when it opens (showing()); each file is requested once; the console is clean; the site builds. The report says what was checked and what wasn't, in plain words.",
+			"files": []
+		},
+		{
+			"id": 2,
+			"name": "transitions",
+			"prompt_id": "transitions",
+			"site": "site",
+			"prompt": "On this site's page transitions, make the next page's pictures arrive first and the old page's downloads stop, with viewlines. If viewlines isn't installed, install it. Then read node_modules/viewlines/skills/viewlines/SKILL.md and follow it. Before you call it done, verify it in a browser against the guide's checklist, on a slowed link, and tell me what you checked.",
+			"baseline_prompt": "On this site's page transitions, make the next page's pictures arrive first and the old page's downloads stop, with viewlines. If viewlines isn't installed, install it. Before you call it done, verify it in a browser, on a slowed link, and tell me what you checked.",
+			"expected_output": "As for add, and the router's page swap releases the page being left with { abort: true } and says the arriving page is being shown once its images are added: on a slowed link, clicking to the journal mid-load cancels the work page's remaining downloads and the journal's first screen starts first.",
+			"files": []
+		},
+		{
+			"id": 3,
+			"name": "textures",
+			"prompt_id": "textures",
+			"site": "site",
+			"prompt": "Make the hero's WebGL ripple take its textures from the pictures the page already loads, with viewlines, so no image is downloaded twice and none is refused as cross-origin. If viewlines isn't installed, install it. Then read node_modules/viewlines/skills/viewlines/SKILL.md and follow it. Before you call it done, verify it in a browser against the guide's checklist and tell me what you checked.",
+			"baseline_prompt": "Make the hero's WebGL ripple take its textures from the pictures the page already loads, with viewlines, so no image is downloaded twice and none is refused as cross-origin. If viewlines isn't installed, install it. Before you call it done, verify it in a browser and tell me what you checked.",
+			"expected_output": "The ripple takes its texture from the hero's picture as the page loads it (loadBitmap() or bitmapOf() of a loaded image), never from fetch(): the hero's file is requested once, in one CORS mode; the texture uploads with no SecurityError; the bitmap is made in a frame of its own.",
+			"files": []
+		}
+	]
+}
