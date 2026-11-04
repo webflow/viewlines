@@ -475,4 +475,4 @@ vendors `dist/` from this checkout. [AGENTS.md](AGENTS.md) has the rest.
 
 ## License
 
-[MIT](LICENSE).
+[MIT](LICENSE) © Webflow, Inc. Written by Josh Kirk.

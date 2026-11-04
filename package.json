@@ -3,6 +3,7 @@
 	"version": "0.2.0",
 	"description": "Images in the order they are seen: what is on screen loads first, the rest waits its turn, and no image is shown half-drawn",
 	"license": "MIT",
+	"author": "Josh Kirk (https://x.com/joshgkirk)",
 	"type": "module",
 	"repository": "github:webflow/viewlines",
 	"homepage": "https://viewlines.js.org",
