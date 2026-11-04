@@ -33,7 +33,7 @@ Everything an AI coding agent needs to use viewlines well ships in the package:
 - **The guide**, [`skills/viewlines/SKILL.md`](skills/viewlines/SKILL.md): how to fit viewlines to a
   site, the house rules it follows and why, and what to check in a browser before calling it done.
   It is an [Agent Skill](https://agentskills.io), so a tool that installs skills can take it from
-  the repository: `npx skills add webflow/wf-viewlines`.
+  the repository: `npx skills add webflow/viewlines`.
 - **The types**, `dist/index.d.ts` and each entry's own: every option and method, with its contract
   and default.
 - **Prompts** for a person to hand an agent, in
@@ -470,7 +470,7 @@ pnpm e2e      # the reveal, srcset, CORS and the script-tag build in headless Ch
 pnpm lint
 ```
 
-The docs and demo site lives in [webflow/wf-library-docs](https://github.com/webflow/wf-library-docs), which
+The docs and demo site lives in [webflow/library-docs](https://github.com/webflow/library-docs), which
 vendors `dist/` from this checkout. [AGENTS.md](AGENTS.md) has the rest.
 
 ## License

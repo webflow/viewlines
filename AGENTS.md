@@ -31,7 +31,7 @@ Node 22.12 or later, pnpm 11. `pnpm test`'s type and script-tag checks skip unti
 run; CI builds first. `pnpm e2e` builds first too, and needs Google Chrome (`CHROME` points it at
 another binary).
 
-The docs and demo site lives in [webflow/wf-library-docs](https://github.com/webflow/wf-library-docs),
+The docs and demo site lives in [webflow/library-docs](https://github.com/webflow/library-docs),
 which vendors `dist/` from this checkout (`npm run sync:viewlines` at that repo's root).
 
 ## Where things are
