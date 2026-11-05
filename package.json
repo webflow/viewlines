@@ -6,7 +6,7 @@
 	"author": "Josh Kirk (https://x.com/joshgkirk)",
 	"type": "module",
 	"repository": "github:webflow/viewlines",
-	"homepage": "https://viewlines.js.org",
+	"homepage": "https://skyline.webflow.io/viewlines",
 	"bugs": "https://github.com/webflow/viewlines/issues",
 	"keywords": [
 		"images",
