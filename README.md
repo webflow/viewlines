@@ -71,6 +71,9 @@ action:
 <script src="https://unpkg.com/viewlines@0.2.0/dist/viewlines.global.js"></script>
 ```
 
+The `viewlines placeholders` command, which makes a placeholder for each image, also needs sharp, in
+the project that runs it: `pnpm add -D sharp`. Nothing else does.
+
 ## Quick start
 
 Give each managed image its source in a data attribute, not in `src`, and reserve its box:
@@ -283,6 +286,81 @@ large image, where a `Blob` decodes off it. That is why there is a frame each. I
 not also shown as `<img>`, and your host answers every `Accept` with the same file,
 `createImageBitmap()` of a fetched `Blob` in a worker is the better path, and it is what PixiJS and
 three.js do.
+
+### `viewlines/placeholders`
+
+Each image shows a few hundred bytes of its own pixels until it is whole: a placeholder from a map
+that the `viewlines` command makes. It's opt-in: the core has none of it.
+
+```bash
+pnpm add -D sharp
+npx viewlines placeholders public --out public/placeholders.json
+```
+
+```js
+import { createImageScheduler } from 'viewlines';
+import { bind } from 'viewlines/dom';
+import { loadPlaceholders, placeholders } from 'viewlines/placeholders';
+
+const images = createImageScheduler();
+placeholders(document, await loadPlaceholders('/placeholders.json'), { images });
+bind(images);
+```
+
+```css
+/* After the rules that hide an image until it's ready: a placeholder shows, blurred. */
+:where(img[data-img][src^='data:']) {
+	opacity: 1;
+	filter: blur(8px);
+}
+```
+
+- **`placeholders()`** puts each image's placeholder on it as its `src`, a `data:` URL, so `add()`'s
+  `'auto'` mode swaps the image in over it once the image is whole. The mode is decided as an
+  element is added, so call it before `bind()` or `add()` takes the element. For a page that comes
+  in later (a pjax-max view), call it in `onEnter`, before `bind()` takes the view's images.
+- **An image is filed** under its `data-img-src`, or else its `data-img-srcset`'s first URL, by the
+  URL's path (`keyOf()`), so one map serves the site on any host.
+- **What it leaves alone:** an image with a `src` of its own, one marked
+  `data-img-placeholder="none"`, and one the scheduler holds already, which shows at once.
+- **`loadPlaceholders()`** fetches the map once, at high priority. It gives up waiting after 300 ms
+  (`timeout`): a placeholder that comes after its image is worse than none. The request carries on,
+  so the next page has the map.
+- **On Save-Data or a 2G link** it asks for nothing: the bytes belong to the images.
+- **A page rendered at build time** can write each image's `src` from the map itself. Then the
+  placeholder paints with the page, and needs no request and no `placeholders()`.
+
+What the command reads, given any number of these:
+
+- **An image file, or a folder of them:** each image is filed under its path from the folder (or
+  `--root`), as the site serves it.
+- **An image's URL.**
+- **A page, a built `.html` file or a URL:** it reads the managed images on it. Each is filed under
+  the URL `placeholders()` looks it up by, and downloaded at its smallest `srcset` candidate at least
+  8 times the placeholder's width, so no CDN's resize parameters are needed.
+- **A sitemap (`.xml`):** it reads every page in it.
+- **A `.json` list of URLs, or of `{ "key", "src" }`:** for anything else with a picture, a video's
+  poster say, looked up with `placeholders()`' `key` option.
+
+It writes one entry a line, so a committed map changes by a line for each image that did. On the
+next run it keeps every entry it already has; `--fresh` makes them all again. `--dry-run` lists the
+images without making any. `npx viewlines placeholders --help` has the rest.
+
+How each placeholder is made:
+
+- **Real pixels,** 24 px wide (`--width`), about 350 bytes of base64. A hash of a picture (BlurHash,
+  ThumbHash) keeps only its broadest colours: a ring and a bracelet on white come out as the same
+  grey smudge.
+- **Scaled down here, from a larger copy,** with Mitchell's kernel: a CDN's own small sizes are
+  lossy, and Lanczos rings a halo round a dark subject at these ratios. It's never scaled up.
+- **Encoded by what it shows.** An image on a flat background (its border all but one colour, as a
+  product shot on white is) is WebP at quality 88 (`--flat-quality`, or `lossless`): lower, WebP
+  blotches the plain field. A photograph is quality 68 (`--quality`). A flat one that comes out
+  longer than 3,000 characters is taken for a photograph after all.
+
+`viewlines/placeholders/node` is the same in code: `imagesIn(inputs, options)` lists the images,
+`placeholdersFor(images, options)` makes the map, and `placeholderOf(input, options)` makes one.
+The types are in `node_modules/viewlines/dist/placeholders-node.d.ts`.
 
 ## How it decides
 

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<title>placeholders</title>
+		<link rel="stylesheet" href="./common.css" />
+		<style>
+			.box {
+				width: 300px;
+			}
+			.box img {
+				display: block;
+				width: 100%;
+				height: auto;
+			}
+		</style>
+	</head>
+	<body>
+		<div class="box">
+			<img id="one" data-img-src="/img/1200x800/1.png" width="1200" height="800" alt="" />
+		</div>
+		<div class="box">
+			<img id="two" data-img-src="/img/1200x800/2.png" width="1200" height="800" alt="" />
+		</div>
+		<div class="box">
+			<img id="none" data-img-src="/img/1200x800/3.png" width="1200" height="800" alt="" />
+		</div>
+		<script type="module">
+			// A map's placeholders, given before bind(): each decodes, and stays on its image while
+			// the image loads, swapped in once whole. An image the map hasn't got loads in place.
+			import { createImageScheduler } from '/dist/index.js';
+			import { bind } from '/dist/dom.js';
+			import { loadPlaceholders, placeholders } from '/dist/placeholders.js';
+
+			const all = [...document.images];
+			const srcs = () => Object.fromEntries(all.map((img) => [img.id, img.getAttribute('src')]));
+			const map = await loadPlaceholders('/test/e2e/placeholders.json', { timeout: 5000 });
+			const given = placeholders(document, map);
+			const placeholder = srcs();
+			const decodes = Object.fromEntries(
+				await Promise.all(
+					all
+						.filter((img) => img.getAttribute('src'))
+						.map((img) =>
+							img.decode().then(
+								() => [img.id, img.naturalWidth],
+								() => [img.id, 0]
+							)
+						)
+				)
+			);
+			const whileLoading = {};
+			new MutationObserver((records) => {
+				for (const { target } of records)
+					if (target.getAttribute('data-img') === 'loading' && !(target.id in whileLoading))
+						whileLoading[target.id] = target.getAttribute('src');
+			}).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['data-img'] });
+			const ready = (img) =>
+				new Promise((resolve) => {
+					const check = () =>
+						img.getAttribute('data-img') === 'ready' ? resolve() : requestAnimationFrame(check);
+					check();
+				});
+			bind(createImageScheduler());
+			window.__result = Promise.all(all.map(ready)).then(() => ({
+				given,
+				placeholder,
+				decodes,
+				whileLoading,
+				after: srcs()
+			}));
+		</script>
+	</body>
+</html>

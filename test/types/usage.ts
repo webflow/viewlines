@@ -4,6 +4,10 @@ import type { ImageHandle, ImageScheduler, Settled, State } from 'viewlines';
 import { bind } from 'viewlines/dom';
 import { createAction } from 'viewlines/svelte';
 import { bitmapOf, loadBitmap, onePerFrame } from 'viewlines/gl';
+import { keyOf, loadPlaceholders, placeholders } from 'viewlines/placeholders';
+import type { PlaceholderMap } from 'viewlines/placeholders';
+import { imagesIn, placeholderOf, placeholdersFor } from 'viewlines/placeholders/node';
+import type { PlaceholderImage } from 'viewlines/placeholders/node';
 
 const images: ImageScheduler = createImageScheduler({
 	background: 'auto',
@@ -57,3 +61,21 @@ bitmapOf(img, { width: 512, flipY: true }).then((bitmap) => bitmap.width);
 
 // @ts-expect-error: a priority is one of four words
 images.add(img, '/g.jpg', { priority: 'urgent' });
+
+loadPlaceholders('/placeholders.json', { timeout: 300 }).then((map: PlaceholderMap | null) => {
+	const given: number = placeholders(document, map, { images, key: (url) => keyOf(url) });
+	return given;
+});
+
+imagesIn(['public', 'https://example.com/sitemap.xml'], {
+	root: 'public',
+	onSkip: (url: string, reason: string) => console.warn(url, reason)
+})
+	.then((found: PlaceholderImage[]) =>
+		placeholdersFor(found, { width: 24, flatQuality: 'lossless', previous: null })
+	)
+	.then(({ map, made, kept, failed }) => made + kept + failed.length + Object.keys(map).length);
+placeholderOf(new Uint8Array(0), { quality: 68 }).then((placeholder) => placeholder.uri);
+
+// @ts-expect-error: a flat image's quality is a number, or lossless
+placeholderOf('photo.jpg', { flatQuality: 'high' });

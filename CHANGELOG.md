@@ -34,6 +34,12 @@ and unpublished in 2024, and never takes a version that was published once (0.0.
 - `viewlines/svelte`: `createAction()`, `use:viewline` for Svelte 4 and 5.
 - `viewlines/gl`: `bitmapOf()`, `onePerFrame()` and `loadBitmap()`, textures from the browser's own
   copy of an image.
+- `viewlines/placeholders`: `loadPlaceholders()`, `placeholders()` and `keyOf()`, a picture of each
+  image while it loads, put on before `bind()` so it's swapped in over. Opt-in: the core is no
+  bigger.
+- The `viewlines placeholders` command, and `viewlines/placeholders/node`: a placeholder map from
+  image files and folders, image URLs, built pages, page URLs, sitemaps or a list. Real pixels, 24 px,
+  encoded by what each shows. It needs sharp, an optional peer.
 - A build for a `<script>` tag, `dist/viewlines.global.js`, defining `Viewlines`.
 - The agent guide, `skills/viewlines/`, shipped in the package.
 

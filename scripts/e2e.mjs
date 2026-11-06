@@ -123,6 +123,26 @@ try {
 		);
 	}
 	{
+		const { result, errors } = await run('/test/e2e/placeholders.html');
+		const one = '/img/1200x800/1.png';
+		const two = '/img/1200x800/2.png';
+		check(
+			errors.length === 0 &&
+				result.given === 2 &&
+				result.placeholder.one.startsWith('data:image/webp;base64,') &&
+				result.placeholder.none === null &&
+				result.decodes.one === 24 &&
+				result.decodes.two === 24 &&
+				result.whileLoading.one === result.placeholder.one &&
+				result.whileLoading.two === result.placeholder.two &&
+				result.whileLoading.none === '/img/1200x800/3.png' &&
+				result.after.one === one &&
+				result.after.two === two,
+			"placeholders: a map's, given before bind(), decode and stay on until each image is whole",
+			{ ...result, errors }
+		);
+	}
+	{
 		const { result, log } = await run('/test/e2e/error.html');
 		check(
 			result.outcome === 'error' && result.state === 'error' && result.opacity === '0',

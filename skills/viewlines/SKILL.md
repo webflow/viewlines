@@ -146,4 +146,5 @@ reference is `node_modules/viewlines/README.md`.
 | Before saying it's done, and whenever it misbehaves             | [`references/verify.md`](references/verify.md)                                       |
 | With pjax-max, or with React                                    | [`recipes/pjax-max.js`](recipes/pjax-max.js), [`recipes/react.js`](recipes/react.js) |
 | Why it decides as it does                                       | `node_modules/viewlines/README.md`, "How it decides"                                 |
+| A blurred picture of each image while it loads (placeholders)   | `node_modules/viewlines/README.md`, "`viewlines/placeholders`"                       |
 | An exact signature or default                                   | `node_modules/viewlines/dist/index.d.ts`, and the entries' own                       |

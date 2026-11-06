@@ -8,11 +8,20 @@ import * as core from '../src/index.js';
 import * as dom from '../src/dom.js';
 import * as svelte from '../src/svelte.js';
 import * as gl from '../src/gl.js';
+import * as placeholders from '../src/placeholders.js';
+import * as placeholdersNode from '../src/placeholders-node.js';
 import { installDom } from '../src/fakes.js';
 
 const read = (path) => readFileSync(new URL(path, import.meta.url), 'utf8');
 const built = existsSync(new URL('../dist/index.js', import.meta.url));
-const modules = { index: core, dom: dom, svelte: svelte, gl: gl };
+const modules = {
+	index: core,
+	dom: dom,
+	svelte: svelte,
+	gl: gl,
+	placeholders: placeholders,
+	'placeholders-node': placeholdersNode
+};
 
 test('each module declares exactly the functions it exports', () => {
 	for (const [name, mod] of Object.entries(modules)) {

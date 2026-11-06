@@ -10,6 +10,7 @@ test('every entry imports, and a scheduler is made and destroyed, with no DOM at
 	await import('../src/dom.js');
 	await import('../src/svelte.js');
 	await import('../src/gl.js');
+	await import('../src/placeholders.js');
 	const images = createImageScheduler();
 	assert.deepEqual(images.stats(), {
 		queued: 0,

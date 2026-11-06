@@ -1,0 +1,4 @@
+# sharp, for the placeholders' tests, installs a prebuilt binary: its build script only compiles it
+# from source where no prebuilt one fits.
+allowBuilds:
+  sharp: false
