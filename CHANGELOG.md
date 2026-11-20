@@ -2,8 +2,9 @@
 
 ## [Unreleased]
 
-The first release is 0.2.0: npm has the name `viewlines` from someone else's package, published
-and unpublished in 2024, and never takes a version that was published once (0.0.5 to 0.1.0).
+The first release is 0.2.0, published as `@webflow/viewlines`: npm has the unscoped name
+`viewlines` from someone else's package, published and unpublished in 2024, and never takes a
+version that was published once (0.0.5 to 0.1.0).
 
 ### Added
 

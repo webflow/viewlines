@@ -4,7 +4,7 @@
  * queue at `low`. Each image shows only once it has loaded and, if on screen,
  * been decoded, through a state attribute the page's CSS styles.
  *
- *   import { createImageScheduler } from 'viewlines';
+ *   import { createImageScheduler } from '@webflow/viewlines';
  *   const images = createImageScheduler();
  *   images.add(img, { src, srcset, sizes });
  *

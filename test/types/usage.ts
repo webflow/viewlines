@@ -1,13 +1,13 @@
 // Compiled by `pnpm check` against the package's own exports, as a user's code imports them.
-import { createImageScheduler } from 'viewlines';
-import type { ImageHandle, ImageScheduler, Settled, State } from 'viewlines';
-import { bind } from 'viewlines/dom';
-import { createAction } from 'viewlines/svelte';
-import { bitmapOf, loadBitmap, onePerFrame } from 'viewlines/gl';
-import { keyOf, loadPlaceholders, placeholders } from 'viewlines/placeholders';
-import type { PlaceholderMap } from 'viewlines/placeholders';
-import { imagesIn, placeholderOf, placeholdersFor } from 'viewlines/placeholders/node';
-import type { PlaceholderImage } from 'viewlines/placeholders/node';
+import { createImageScheduler } from '@webflow/viewlines';
+import type { ImageHandle, ImageScheduler, Settled, State } from '@webflow/viewlines';
+import { bind } from '@webflow/viewlines/dom';
+import { createAction } from '@webflow/viewlines/svelte';
+import { bitmapOf, loadBitmap, onePerFrame } from '@webflow/viewlines/gl';
+import { keyOf, loadPlaceholders, placeholders } from '@webflow/viewlines/placeholders';
+import type { PlaceholderMap } from '@webflow/viewlines/placeholders';
+import { imagesIn, placeholderOf, placeholdersFor } from '@webflow/viewlines/placeholders/node';
+import type { PlaceholderImage } from '@webflow/viewlines/placeholders/node';
 
 const images: ImageScheduler = createImageScheduler({
 	background: 'auto',
