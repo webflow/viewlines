@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+### Changed
+
+- The package's `homepage` is its GitHub README until the docs site launches.
+
+## [0.2.0] - 2026-11-20
+
 The first release is 0.2.0, published as `@webflow/viewlines`: npm has the unscoped name
 `viewlines` from someone else's package, published and unpublished in 2024, and never takes a
 version that was published once (0.0.5 to 0.1.0).
