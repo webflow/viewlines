@@ -54,9 +54,11 @@ const walk = (dir) =>
 		return statSync(join(root, path)).isDirectory() ? walk(path) : [path];
 	});
 
-/** The source behind a package entry: `viewlines/dom` is `src/dom.js`. */
+/** The source behind a package entry: `@webflow/viewlines/dom` is `src/dom.js`. */
 const load = (specifier) =>
-	import(join(root, 'src', `${specifier === 'viewlines' ? 'index' : specifier.slice(10)}.js`));
+	import(
+		join(root, 'src', `${specifier === '@webflow/viewlines' ? 'index' : specifier.slice(19)}.js`)
+	);
 
 /** The fields of an interface in the declarations, by name. */
 function fieldsOf(name) {
@@ -161,7 +163,7 @@ test('SKILL.md has frontmatter any YAML loader reads', () => {
 
 test('SKILL.md has the fields the Agent Skills spec asks for, and the version it was written for', () => {
 	assert.equal(field('name'), 'viewlines');
-	assert.equal(field('name'), pkg.name);
+	assert.equal(field('name'), pkg.name.split('/').pop());
 	assert.equal(skill.split(sep).at(-1), field('name'));
 	assert.ok(field('description').length > 0);
 	assert.ok(field('description').length <= 1024);
@@ -198,7 +200,7 @@ test('the guide and the README name only files the package ships', () => {
 		)
 	);
 	const paths = new Set(
-		[...`${guide}\n${readme}`.matchAll(/node_modules\/viewlines\/([\w./-]*[\w/])/g)].map(
+		[...`${guide}\n${readme}`.matchAll(/node_modules\/@webflow\/viewlines\/([\w./-]*[\w/])/g)].map(
 			(m) => m[1]
 		)
 	);
@@ -223,7 +225,9 @@ test('the guide and the README name only files the package ships', () => {
 
 test('the guide and the README import only what the entries export', async () => {
 	const imports = [
-		...`${guide}\n${readme}`.matchAll(/import \{([^}]+)\} from '(viewlines(?:\/[a-z]+)?)'/g)
+		...`${guide}\n${readme}`.matchAll(
+			/import \{([^}]+)\} from '(@webflow\/viewlines(?:\/[a-z]+)?)'/g
+		)
 	];
 	assert.ok(imports.length > 0);
 	for (const [, names, specifier] of imports) {
@@ -275,7 +279,7 @@ test('prompts.json has an id, a title and a text for each prompt, dated only onc
 		for (const placeholder of prompt.text.match(/\{[^}]*\}/g) || [])
 			assert.equal(placeholder, '{docs}');
 		if (prompt.proven !== null) assert.match(prompt.proven, /^\d{4}-\d{2}-\d{2}$/, prompt.id);
-		assert.ok(prompt.text.includes('node_modules/viewlines/skills/viewlines/'), prompt.id);
+		assert.ok(prompt.text.includes('node_modules/@webflow/viewlines/skills/viewlines/'), prompt.id);
 		assert.ok(prompt.text.includes("If viewlines isn't installed, install it."), prompt.id);
 	}
 });
@@ -310,7 +314,7 @@ test('the README shows only prompts that have been run, points at the guide, and
 		const opening = prompt.text.split(/(?<=[.:]) /)[0];
 		assert.ok(!readme.includes(opening), prompt.id);
 	}
-	assert.ok(readme.includes('node_modules/viewlines/skills/viewlines/'));
+	assert.ok(readme.includes('node_modules/@webflow/viewlines/skills/viewlines/'));
 	assert.ok(readme.includes('skills/viewlines/assets/prompts.json'));
 	assert.ok(fences(readme, ['md']).includes(snippet));
 });

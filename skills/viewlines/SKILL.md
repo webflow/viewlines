@@ -3,7 +3,7 @@ name: viewlines
 description: Images in the order they are seen, with viewlines. What is on screen loads first, the rest waits its turn, and no image is shown half-drawn. Use this whenever a project has viewlines installed, or the user asks to load a page's images in order, to stop images painting in top rows first, to prefetch the next screen's pictures, or to make WebGL textures from a page's images without downloading them twice.
 license: MIT
 metadata:
-  library: viewlines
+  library: '@webflow/viewlines'
   library-version: '0.2.0'
 ---
 
@@ -16,19 +16,19 @@ attribute (`data-img`) that the page's CSS styles. The browser still does the lo
 an image's bytes from script.
 
 Links below are relative to this file. A path that starts with `node_modules/` is from the project
-root: with the package installed, this folder is `node_modules/viewlines/skills/viewlines/`, and the
-reference is `node_modules/viewlines/README.md`.
+root: with the package installed, this folder is `node_modules/@webflow/viewlines/skills/viewlines/`, and the
+reference is `node_modules/@webflow/viewlines/README.md`.
 
 ## First
 
 1. **Check the fit.** viewlines orders images where the browser and the image host don't. Find out
    who serves the images: `curl -sI` one, and read `server`, `via` and `alt-svc`. Then read
-   `node_modules/viewlines/README.md`, "When you don't need it", and tell the user plainly if the
+   `node_modules/@webflow/viewlines/README.md`, "When you don't need it", and tell the user plainly if the
    site is one of those cases (a content site, right-sized images on a host that honours Chrome's
    priorities, an HTTP/1.1 host). It does help with heavy images on a host that shares bandwidth
    evenly, grids and modals whose first screen isn't known when the markup is written, page
    transitions, hover swaps, HTTP/3, Firefox, and anything that must never paint half-arrived.
-2. **Read the types** for exact signatures: `node_modules/viewlines/dist/index.d.ts`, and
+2. **Read the types** for exact signatures: `node_modules/@webflow/viewlines/dist/index.d.ts`, and
    `dist/dom.d.ts`, `dist/svelte.d.ts` and `dist/gl.d.ts` for the entries.
 3. **Find everything that loads an image today.** That means plain `src`, `loading="lazy"`, a
    lazy-loading library, a framework's image component, or a worker or blob loader. It also means
@@ -40,7 +40,7 @@ reference is `node_modules/viewlines/README.md`.
 1. **One scheduler for the page, made once, in the browser**, with a CORS rule per host:
 
    ```js
-   import { createImageScheduler } from 'viewlines';
+   import { createImageScheduler } from '@webflow/viewlines';
 
    const cdn = 'images.example-cdn.com';
    export const images = createImageScheduler({
@@ -74,15 +74,15 @@ reference is `node_modules/viewlines/README.md`.
    A component calls `add()`. In Svelte, use the action:
 
    ```js
-   import { bind } from 'viewlines/dom';
-   import { createAction } from 'viewlines/svelte';
+   import { bind } from '@webflow/viewlines/dom';
+   import { createAction } from '@webflow/viewlines/svelte';
 
    bind(images);
    export const viewline = createAction(images);
    ```
 
 4. **Say in CSS what each state looks like.** The library never sets a style. Copy the block in
-   `node_modules/viewlines/README.md`, "Quick start": hidden while `pending`, `loading` or `error`, a
+   `node_modules/@webflow/viewlines/README.md`, "Quick start": hidden while `pending`, `loading` or `error`, a
    short fade to `ready` at no specificity, and no fade under reduced motion. Where an entrance
    animates an image's own `opacity`, add that image with `mode: 'swap'`, because inline style beats
    any rule on the attribute.
@@ -95,7 +95,7 @@ reference is `node_modules/viewlines/README.md`.
    first screen on hover, the tabs of a modal, a gallery's next picture. Keep the handle, and
    `release()` it when the visitor has moved on.
 7. **Images in hand go through the scheduler too.** A canvas, a WebGL texture, or an effect that sets
-   a `src` itself takes its images from `load()` or `loadBitmap()` (`viewlines/gl`), in the
+   a `src` itself takes its images from `load()` or `loadBitmap()` (`@webflow/viewlines/gl`), in the
    scheduler's CORS mode. Never `fetch()` an image for its bytes.
 8. **Give a priority only where the layout knows it.** Use `'high'` for the first screen of a page
    opened at its top, known from the markup; `'idle'` for images outside every page, such as a
@@ -141,10 +141,10 @@ reference is `node_modules/viewlines/README.md`.
 
 | When                                                            | Read                                                                                 |
 | --------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
-| Fitting it to a site: markup, CSS, the CORS rule, the lifecycle | This file, and `node_modules/viewlines/README.md`                                    |
+| Fitting it to a site: markup, CSS, the CORS rule, the lifecycle | This file, and `node_modules/@webflow/viewlines/README.md`                           |
 | How it should behave: order, the reveal, CORS, pages and modals | [`references/taste.md`](references/taste.md)                                         |
 | Before saying it's done, and whenever it misbehaves             | [`references/verify.md`](references/verify.md)                                       |
 | With pjax-max, or with React                                    | [`recipes/pjax-max.js`](recipes/pjax-max.js), [`recipes/react.js`](recipes/react.js) |
-| Why it decides as it does                                       | `node_modules/viewlines/README.md`, "How it decides"                                 |
-| A blurred picture of each image while it loads (placeholders)   | `node_modules/viewlines/README.md`, "`viewlines/placeholders`"                       |
-| An exact signature or default                                   | `node_modules/viewlines/dist/index.d.ts`, and the entries' own                       |
+| Why it decides as it does                                       | `node_modules/@webflow/viewlines/README.md`, "How it decides"                        |
+| A blurred picture of each image while it loads (placeholders)   | `node_modules/@webflow/viewlines/README.md`, "`@webflow/viewlines/placeholders`"     |
+| An exact signature or default                                   | `node_modules/@webflow/viewlines/dist/index.d.ts`, and the entries' own              |

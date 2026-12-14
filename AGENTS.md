@@ -41,26 +41,26 @@ which vendors `dist/` from this checkout (`npm run sync:viewlines` at that repo'
 
 ## Where things are
 
-|                            |                                                                                               |
-| -------------------------- | --------------------------------------------------------------------------------------------- |
-| `src/index.js`             | The `viewlines` entry: `createImageScheduler`. Nothing touches the DOM at import time.        |
-| `src/scheduler.js`         | Entries (one per source), bindings (one per element), observation, delivery, loads, the API.  |
-| `src/queue.js`             | The two pools and their order. Pure: no DOM, no loading of its own.                           |
-| `src/concurrency.js`       | The `'auto'` background limit, from finished requests' timings.                               |
-| `src/source.js`            | Sources: normalising, keys, attribute order, placeholders.                                    |
-| `src/dom.js`               | `viewlines/dom`: `bind()`.                                                                    |
-| `src/svelte.js`            | `viewlines/svelte`: `createAction()`.                                                         |
-| `src/gl.js`                | `viewlines/gl`: `bitmapOf()`, `onePerFrame()`, `loadBitmap()`.                                |
-| `src/placeholders.js`      | `viewlines/placeholders`: `keyOf()`, `loadPlaceholders()`, `placeholders()`. No core.         |
-| `src/placeholders-node.js` | `viewlines/placeholders/node`, in Node: `imagesIn()`, `placeholdersFor()`, `placeholderOf()`. |
-| `src/cli.js`               | The `viewlines` command: `placeholders`, over `viewlines/placeholders/node`.                  |
-| `src/global.js`            | The script-tag build's entry.                                                                 |
-| `src/*.d.ts`               | The declarations, written by hand and copied into `dist/` as they are.                        |
-| `src/fakes.js`             | The browser, as far as the scheduler sees it, for `node --test`.                              |
-| `test/`                    | The declarations against the code, the guide against the code, and an import with no DOM.     |
-| `skills/viewlines/`        | The guide an integrating agent reads, shipped in the package.                                 |
-| `scripts/`                 | The build, the browser run and the release.                                                   |
-| `evals/`                   | Prompt runs: a plain site, a setup script and a grader (`evals/README.md`).                   |
+|                            |                                                                                                        |
+| -------------------------- | ------------------------------------------------------------------------------------------------------ |
+| `src/index.js`             | The `viewlines` entry: `createImageScheduler`. Nothing touches the DOM at import time.                 |
+| `src/scheduler.js`         | Entries (one per source), bindings (one per element), observation, delivery, loads, the API.           |
+| `src/queue.js`             | The two pools and their order. Pure: no DOM, no loading of its own.                                    |
+| `src/concurrency.js`       | The `'auto'` background limit, from finished requests' timings.                                        |
+| `src/source.js`            | Sources: normalising, keys, attribute order, placeholders.                                             |
+| `src/dom.js`               | `@webflow/viewlines/dom`: `bind()`.                                                                    |
+| `src/svelte.js`            | `@webflow/viewlines/svelte`: `createAction()`.                                                         |
+| `src/gl.js`                | `@webflow/viewlines/gl`: `bitmapOf()`, `onePerFrame()`, `loadBitmap()`.                                |
+| `src/placeholders.js`      | `@webflow/viewlines/placeholders`: `keyOf()`, `loadPlaceholders()`, `placeholders()`. No core.         |
+| `src/placeholders-node.js` | `@webflow/viewlines/placeholders/node`, in Node: `imagesIn()`, `placeholdersFor()`, `placeholderOf()`. |
+| `src/cli.js`               | The `viewlines` command: `placeholders`, over `@webflow/viewlines/placeholders/node`.                  |
+| `src/global.js`            | The script-tag build's entry.                                                                          |
+| `src/*.d.ts`               | The declarations, written by hand and copied into `dist/` as they are.                                 |
+| `src/fakes.js`             | The browser, as far as the scheduler sees it, for `node --test`.                                       |
+| `test/`                    | The declarations against the code, the guide against the code, and an import with no DOM.              |
+| `skills/viewlines/`        | The guide an integrating agent reads, shipped in the package.                                          |
+| `scripts/`                 | The build, the browser run and the release.                                                            |
+| `evals/`                   | Prompt runs: a plain site, a setup script and a grader (`evals/README.md`).                            |
 
 ## How it works
 

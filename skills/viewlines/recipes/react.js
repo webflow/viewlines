@@ -4,7 +4,7 @@
 //   const ref = useViewline(ready ? { src, srcset, sizes: '33vw' } : null);
 //   return <img ref={ref} width={800} height={600} alt="" />;
 import { useEffect, useRef } from 'react';
-import { createImageScheduler } from 'viewlines';
+import { createImageScheduler } from '@webflow/viewlines';
 
 let scheduler = null;
 const images = () => scheduler || (scheduler = createImageScheduler());

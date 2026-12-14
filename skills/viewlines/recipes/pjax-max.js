@@ -6,9 +6,9 @@
 // screen start at once, while the transition still hides it.
 //
 // Images outside the views (a header, a footer) are bound once, on their own.
-import { Core } from 'pjax-max';
-import { createImageScheduler } from 'viewlines';
-import { bind } from 'viewlines/dom';
+import { Core } from '@webflow/pjax-max';
+import { createImageScheduler } from '@webflow/viewlines';
+import { bind } from '@webflow/viewlines/dom';
 
 export const images = createImageScheduler();
 

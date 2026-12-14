@@ -50,7 +50,7 @@ To keep an agent on the rules in a project that uses viewlines, add this to its 
 ## Images
 
 This site's images load through viewlines. Before adding, changing or styling an image, read
-`node_modules/viewlines/skills/viewlines/SKILL.md` and follow it. Every load of a URL keeps one
+`node_modules/@webflow/viewlines/skills/viewlines/SKILL.md` and follow it. Every load of a URL keeps one
 CORS mode; the LCP image keeps a real `src` in the HTML and stays out of the queue; a priority is
 given only where the layout knows the image's place; and a texture comes from an `<img>`, never
 from `fetch()`.
@@ -61,14 +61,14 @@ from `fetch()`.
 ## Install
 
 ```bash
-pnpm add viewlines
+pnpm add @webflow/viewlines
 ```
 
 Or, with no build, from a `<script>` tag. It defines `Viewlines`, with everything but the Svelte
 action:
 
 ```html
-<script src="https://unpkg.com/viewlines@0.2.0/dist/viewlines.global.js"></script>
+<script src="https://unpkg.com/@webflow/viewlines@0.2.0/dist/viewlines.global.js"></script>
 ```
 
 The `viewlines placeholders` command, which makes a placeholder for each image, also needs sharp, in
@@ -93,8 +93,8 @@ Give each managed image its source in a data attribute, not in `src`, and reserv
 Hand them to a scheduler:
 
 ```js
-import { createImageScheduler } from 'viewlines';
-import { bind } from 'viewlines/dom';
+import { createImageScheduler } from '@webflow/viewlines';
+import { bind } from '@webflow/viewlines/dom';
 
 const images = createImageScheduler();
 bind(images);
@@ -134,7 +134,7 @@ handle.ready.then(() => console.log('shown', img.currentSrc));
 ## API
 
 ```ts
-import { createImageScheduler } from 'viewlines';
+import { createImageScheduler } from '@webflow/viewlines';
 
 const images = createImageScheduler({
 	background: 'auto', // requests in flight before an off-screen one waits: a number, or 'auto':
@@ -207,10 +207,10 @@ A `data:` or `blob:` source goes on the element at once and shows once decoded, 
 A source of `null` or `''` holds the element `pending`, with nothing requested, until it is added
 again with one: `ready ? url : null` from a framework.
 
-### `viewlines/dom`
+### `@webflow/viewlines/dom`
 
 ```js
-import { bind } from 'viewlines/dom';
+import { bind } from '@webflow/viewlines/dom';
 
 const binding = bind(images, root, { mode: 'swap' });
 binding.release();
@@ -225,12 +225,12 @@ or a `data-img-srcset`, and every one added later, until `release()`:
 - changing these attributes hands the element over again;
 - an element taken out of `root` is released.
 
-### `viewlines/svelte`
+### `@webflow/viewlines/svelte`
 
 ```svelte
 <script>
-	import { createImageScheduler } from 'viewlines';
-	import { createAction } from 'viewlines/svelte';
+	import { createImageScheduler } from '@webflow/viewlines';
+	import { createAction } from '@webflow/viewlines/svelte';
 
 	const viewline = createAction(createImageScheduler());
 	export let item;
@@ -250,10 +250,10 @@ The action works with Svelte 4 and 5, and imports nothing from Svelte.
 For server rendering, pass a function that makes the scheduler in the browser:
 `createAction(() => browser && scheduler())`.
 
-### `viewlines/gl`
+### `@webflow/viewlines/gl`
 
 ```js
-import { loadBitmap, onePerFrame } from 'viewlines/gl';
+import { loadBitmap, onePerFrame } from '@webflow/viewlines/gl';
 
 const pace = onePerFrame();
 const { ready } = loadBitmap(images, url, { width: 1024, pace });
@@ -287,7 +287,7 @@ not also shown as `<img>`, and your host answers every `Accept` with the same fi
 `createImageBitmap()` of a fetched `Blob` in a worker is the better path, and it is what PixiJS and
 three.js do.
 
-### `viewlines/placeholders`
+### `@webflow/viewlines/placeholders`
 
 Each image shows a few hundred bytes of its own pixels until it is whole: a placeholder from a map
 that the `viewlines` command makes. It's opt-in: the core has none of it.
@@ -298,9 +298,9 @@ npx viewlines placeholders public --out public/placeholders.json
 ```
 
 ```js
-import { createImageScheduler } from 'viewlines';
-import { bind } from 'viewlines/dom';
-import { loadPlaceholders, placeholders } from 'viewlines/placeholders';
+import { createImageScheduler } from '@webflow/viewlines';
+import { bind } from '@webflow/viewlines/dom';
+import { loadPlaceholders, placeholders } from '@webflow/viewlines/placeholders';
 
 const images = createImageScheduler();
 placeholders(document, await loadPlaceholders('/placeholders.json'), { images });
@@ -358,9 +358,9 @@ How each placeholder is made:
   blotches the plain field. A photograph is quality 68 (`--quality`). A flat one that comes out
   longer than 3,000 characters is taken for a photograph after all.
 
-`viewlines/placeholders/node` is the same in code: `imagesIn(inputs, options)` lists the images,
+`@webflow/viewlines/placeholders/node` is the same in code: `imagesIn(inputs, options)` lists the images,
 `placeholdersFor(images, options)` makes the map, and `placeholderOf(input, options)` makes one.
-The types are in `node_modules/viewlines/dist/placeholders-node.d.ts`.
+The types are in `node_modules/@webflow/viewlines/dist/placeholders-node.d.ts`.
 
 ## How it decides
 
@@ -527,7 +527,7 @@ does less where one is missing:
 - without a `PerformanceObserver`, the background limit reads the Resource Timing buffer;
 - without an IntersectionObserver, every image counts as on screen.
 
-`viewlines/gl` needs `createImageBitmap()`.
+`@webflow/viewlines/gl` needs `createImageBitmap()`.
 
 ## Limits
 
@@ -548,9 +548,10 @@ pnpm e2e      # the reveal, srcset, CORS and the script-tag build in headless Ch
 pnpm lint
 ```
 
-The docs and demo site lives in [webflow/library-docs](https://github.com/webflow/library-docs), which
-vendors `dist/` from this checkout. [AGENTS.md](AGENTS.md) has the rest.
+[AGENTS.md](AGENTS.md) has the rest.
 
 ## License
 
 [MIT](LICENSE) © [Webflow, Inc](https://webflow.com/). Written by [Josh Kirk](https://x.com/joshgkirk).
+
+The MIT license covers the code in this repository. It does not grant any rights to the Webflow name, the Webflow logo, or Webflow's fonts, which are trademarks or proprietary assets of Webflow, Inc.
