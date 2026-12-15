@@ -4,7 +4,7 @@ description: Images in the order they are seen, with viewlines. What is on scree
 license: MIT
 metadata:
   library: '@webflow/viewlines'
-  library-version: '0.2.0'
+  library-version: '0.2.1'
 ---
 
 # viewlines
