@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // The `viewlines` command. One so far: `placeholders`, which writes the map that
-// viewlines/placeholders puts on images. `viewlines placeholders --help` says how.
+// @webflow/viewlines/placeholders puts on images. `viewlines placeholders --help` says how.
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { parseArgs } from 'node:util';
 import { gzipSync } from 'node:zlib';
@@ -9,8 +9,8 @@ import { imagesIn, placeholdersFor } from './placeholders-node.js';
 const USAGE = `Usage: viewlines placeholders <input>... [options]
 
 Writes a placeholder for each image, a tiny WebP of it as a data: URL, filed under the path a
-page names the image by. viewlines/placeholders puts each on its image before the image loads.
-Needs sharp: npm install --save-dev sharp.
+page names the image by. @webflow/viewlines/placeholders puts each on its image before the
+image loads. Needs sharp: npm install --save-dev sharp.
 
 An input is an image file or a folder of them, an image's URL, a page (a built .html file or a
 URL) whose managed images it reads, a sitemap (.xml), or a .json list of URLs or of

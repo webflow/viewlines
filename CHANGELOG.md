@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+### Fixed
+
+- The prompts name the package to install, `@webflow/viewlines`, where they said "install it", and
+  `viewlines placeholders --help` names `@webflow/viewlines/placeholders`. The library isn't on npm
+  by its short name, which anyone can publish.
+
 ## [0.2.1] - 2026-12-14
 
 ### Changed

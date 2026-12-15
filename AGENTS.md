@@ -44,7 +44,7 @@ which vendors `dist/` from this checkout (`npm run sync:viewlines` at that repo'
 
 |                            |                                                                                                        |
 | -------------------------- | ------------------------------------------------------------------------------------------------------ |
-| `src/index.js`             | The `viewlines` entry: `createImageScheduler`. Nothing touches the DOM at import time.                 |
+| `src/index.js`             | The `@webflow/viewlines` entry: `createImageScheduler`. Nothing touches the DOM at import time.        |
 | `src/scheduler.js`         | Entries (one per source), bindings (one per element), observation, delivery, loads, the API.           |
 | `src/queue.js`             | The two pools and their order. Pure: no DOM, no loading of its own.                                    |
 | `src/concurrency.js`       | The `'auto'` background limit, from finished requests' timings.                                        |
