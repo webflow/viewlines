@@ -24,7 +24,8 @@ pnpm check    # tsc over test/types/usage.ts, then publint and attw (ESM only)
 pnpm e2e      # scripts/e2e.mjs: the built package in headless Chrome over the DevTools protocol
 pnpm lint     # prettier --check .
 pnpm format   # prettier --write .
-node scripts/release.mjs x.y.z [--otp=…]   # from a clean main: verify, bump, publish, commit, tag
+node scripts/release.mjs prepare x.y.z   # from a clean main: verify, bump on a branch for a PR
+node scripts/release.mjs publish         # once merged, from a clean main: verify, publish, tag
 ```
 
 Node 22.12 or later, pnpm 11. `pnpm test`'s type and script-tag checks skip until `pnpm build` has
@@ -85,11 +86,6 @@ scheduler. Each rule there is pinned by a test in `src/scheduler.test.js` or `sr
   only what the scheduler relies on; extend them as a browser behaves, not as the code wants.
 - Tabs, single quotes, 100 columns: `pnpm format`.
 - `main` stays free of `dist/`. Releases publish to npm.
-
-## Before a release
-
-- The family's rule: nothing goes to npm, and no repository goes public, until the docs
-  sites can launch (library-docs `CLAUDE.md`, "Project Overview").
 
 ## Gotchas
 
