@@ -268,6 +268,29 @@ test('the guide names no GSAP, and no prerelease but its own', () => {
 	}
 });
 
+// npm has the family's packages under @webflow/ only, and anyone can publish the short names: an
+// agent sent to one could install someone else's. The messages and doc comments in src/ ship too.
+test('what ships names the packages under their scope', () => {
+	const short = '(?:pjax-max|scrubreel|runway-scroll|viewlines|gridstone)';
+	const unscoped = new RegExp(
+		[
+			`\\b(?:from|import|require)\\s*\\(?\\s*['"\`]${short}(?=['"\`/])`,
+			`\\b(?:npm|pnpm|yarn|bun) (?:i|install|add)\\b[^\\n\`;,]*?\\s${short}(?![\\w/-])`,
+			`(?:unpkg\\.com|jsdelivr\\.net/npm|esm\\.sh|node_modules)/${short}(?![\\w-])`,
+			`(?<![\\w/@.-])${short}/\\w+`
+		].join('|'),
+		'g'
+	);
+	const files = [
+		...walk(join('skills', 'viewlines')),
+		...walk('src').filter((file) => !file.endsWith('.test.js')),
+		'README.md',
+		'AGENTS.md'
+	];
+	for (const file of files)
+		for (const [named] of read(root, file).matchAll(unscoped)) assert.fail(`${file}: ${named}`);
+});
+
 test('prompts.json has an id, a title and a text for each prompt, dated only once run', () => {
 	assert.ok(prompts.length > 0);
 	assert.equal(new Set(prompts.map((p) => p.id)).size, prompts.length);
@@ -280,7 +303,7 @@ test('prompts.json has an id, a title and a text for each prompt, dated only onc
 			assert.equal(placeholder, '{docs}');
 		if (prompt.proven !== null) assert.match(prompt.proven, /^\d{4}-\d{2}-\d{2}$/, prompt.id);
 		assert.ok(prompt.text.includes('node_modules/@webflow/viewlines/skills/viewlines/'), prompt.id);
-		assert.ok(prompt.text.includes("If viewlines isn't installed, install it."), prompt.id);
+		assert.ok(prompt.text.includes(`isn't installed, install ${pkg.name}.`), prompt.id);
 	}
 });
 
