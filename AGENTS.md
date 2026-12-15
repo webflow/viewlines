@@ -71,6 +71,9 @@ scheduler. Each rule there is pinned by a test in `src/scheduler.test.js` or `sr
 
 ## Conventions
 
+- **Every change starts on a new branch off `main` and is finished as a pull request into `main`.**
+  Nothing is committed to `main` itself. Make the branch before the first edit, from `main` as
+  GitHub has it (fetch first).
 - **A doc comment on an exported symbol is for someone using the library.** It states the contract:
   what it does, its unit and default, what the caller must or mustn't do. Plain prose, no `@param`
   tags. The build isn't minified, so it reads as the source. History and design reasoning go in the
